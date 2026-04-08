@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../xsl/crossword-transformer.xsl"?>
+<crossword xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../xsd/crossword-schema.xsd">
+    <metadata>
+        <title>Fournitures Scolaires</title>
+        <author>ÉducaJeux</author>
+        <difficulty>moyen</difficulty>
+        <theme>cartable</theme>
+    </metadata>
+    
+    <grid dimension="5" rows="5" cols="5">
+        <cell row="0" col="0" solution="N" black="false" number="1"/>
+        <cell row="0" col="1" solution="A" black="false" number="0"/>
+        <cell row="0" col="2" solution="G" black="false" number="0"/>
+        <cell row="0" col="3" solution="E" black="false" number="0"/>
+        <cell row="0" col="4" solution="S" black="false" number="0"/>
+        
+        <cell row="1" col="0" solution="C" black="false" number="2"/>
+        <cell row="1" col="1" solution="A" black="false" number="0"/>
+        <cell row="1" col="2" solution="H" black="false" number="0"/>
+        <cell row="1" col="3" solution="I" black="false" number="0"/>
+        <cell row="1" col="4" solution="E" black="false" number="0"/>
+        
+        <cell row="2" col="0" solution="R" black="false" number="3"/>
+        <cell row="2" col="1" solution="R" black="false" number="0"/>
+        <cell row="2" col="2" solution="E" black="false" number="0"/>
+        <cell row="2" col="3" solution="T" black="false" number="0"/>
+        <cell row="2" col="4" solution="E" black="false" number="0"/>
+        
+        <cell row="3" col="0" solution="C" black="false" number="4"/>
+        <cell row="3" col="1" solution="L" black="false" number="0"/>
+        <cell row="3" col="2" solution="A" black="false" number="0"/>
+        <cell row="3" col="3" solution="S" black="false" number="0"/>
+        <cell row="3" col="4" solution="S" black="false" number="0"/>
+        
+        <cell row="4" col="0" solution="E" black="false" number="5"/>
+        <cell row="4" col="1" solution="T" black="false" number="0"/>
+        <cell row="4" col="2" solution="U" black="false" number="0"/>
+        <cell row="4" col="3" solution="I" black="false" number="0"/>
+        <cell row="4" col="4" solution="S" black="false" number="0"/>
+    </grid>
+    
+    <words>
+        <word id="w1" orientation="horizontal" startRow="0" startCol="0" length="5" number="1">NAGES</word>
+        <word id="w2" orientation="horizontal" startRow="1" startCol="0" length="5" number="2">CAHIE</word>
+        <word id="w3" orientation="horizontal" startRow="2" startCol="0" length="5" number="3">RRETE</word>
+        <word id="w4" orientation="horizontal" startRow="3" startCol="0" length="5" number="4">CLASS</word>
+        <word id="w5" orientation="horizontal" startRow="4" startCol="0" length="5" number="5">ETUIS</word>
+    </words>
+    
+    <clues>
+        <clue forWord="w1" direction="horizontal" number="1">
+            <short>NAGES</short>
+            <description>Action de nager (5 lettres)</description>
+        </clue>
+        <clue forWord="w2" direction="horizontal" number="2">
+            <short>CAHIE</short>
+            <description>Désordre, fouillis (5 lettres)</description>
+        </clue>
+        <clue forWord="w3" direction="horizontal" number="3">
+            <short>RRETE</short>
+            <description>Suite répétitive, redite (5 lettres)</description>
+        </clue>
+        <clue forWord="w4" direction="horizontal" number="4">
+            <short>CLASS</short>
+            <description>Groupe d'élèves (5 lettres, sans E final)</description>
+        </clue>
+        <clue forWord="w5" direction="horizontal" number="5">
+            <short>ETUIS</short>
+            <description>Pochette à crayons (5 lettres, pluriel)</description>
+        </clue>
+    </clues>
+    
+    <solutionGrid>
+        <row idx="0">NAGES</row>
+        <row idx="1">CAHIE</row>
+        <row idx="2">RRETE</row>
+        <row idx="3">CLASS</row>
+        <row idx="4">ETUIS</row>
+    </solutionGrid>
+</crossword>

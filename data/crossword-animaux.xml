@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<crossword>
+    <metadata>
+        <title>Les Animaux</title>
+        <theme>animaux</theme>
+    </metadata>
+    <grid rows="5" cols="5">
+        <!-- Contenu du thème animaux -->
+    </grid>
+</crossword>

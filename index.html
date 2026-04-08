@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mots Croisés Éducatifs - Multi-thèmes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    
+    <div class="game-container">
+        <!-- Sélecteur de thème -->
+        <div class="theme-selector-container">
+            <div class="theme-label">
+                <i class="fas fa-palette"></i>
+                <span>Choisissez votre thème</span>
+            </div>
+            <div class="theme-buttons" id="themeSelector">
+                <button class="theme-btn active" data-theme="scolaire">
+                    <i class="fas fa-book"></i>
+                    <span>📚 Scolaire</span>
+                </button>
+                <button class="theme-btn" data-theme="animaux">
+                    <i class="fas fa-paw"></i>
+                    <span>🐾 Animaux</span>
+                </button>
+                <button class="theme-btn" data-theme="fruits">
+                    <i class="fas fa-apple-alt"></i>
+                    <span>🍎 Fruits & Légumes</span>
+                </button>
+                <button class="theme-btn" data-theme="sports">
+                    <i class="fas fa-futbol"></i>
+                    <span>⚽ Sports</span>
+                </button>
+            </div>
+            <div class="theme-description" id="themeDescription">
+                <i class="fas fa-graduation-cap"></i> 
+                <span>Mots liés à l'école, au cartable et aux fournitures scolaires</span>
+            </div>
+        </div>
+
+        <!-- En-tête avec animations -->
+        <div class="game-header">
+            <div class="title-section">
+                <div class="icon-bounce">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <h1 class="glitch-text" data-text="MOTS CROISÉS">MOTS CROISÉS</h1>
+                <div class="title-decoration">
+                    <span>✧</span> Multi-thèmes interactif <span>✧</span>
+                </div>
+            </div>
+            
+            <!-- Panneau de statistiques -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Temps</span>
+                        <span class="stat-value" id="timerDisplay">00:00</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="scoreDisplay">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Progression</span>
+                        <span class="stat-value" id="progressDisplay">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <!-- Grille principale avec effet 3D -->
+        <div class="crossword-grid" id="grid-container"></div>
+
+        <!-- Section indices avec onglets -->
+        <div class="clues-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="horizontal">
+                    <i class="fas fa-arrow-right"></i> Horizontaux
+                </button>
+                <button class="tab-btn" data-tab="vertical">
+                    <i class="fas fa-arrow-down"></i> Verticaux
+                </button>
+                <button class="tab-btn" data-tab="indices">
+                    <i class="fas fa-lightbulb"></i> Aides
+                </button>
+            </div>
+            
+            <div class="tab-content active" id="horizontal-clues"></div>
+            <div class="tab-content" id="vertical-clues"></div>
+            <div class="tab-content" id="indices-clues">
+                <div class="helper-tips">
+                    <div class="helper-tip">
+                        <i class="fas fa-magic"></i>
+                        <span>Cliquez sur une case pour la sélectionner</span>
+                    </div>
+                    <div class="helper-tip">
+                        <i class="fas fa-keyboard"></i>
+                        <span>Utilisez votre clavier pour entrer les lettres</span>
+                    </div>
+                    <div class="helper-tip">
+                        <i class="fas fa-undo-alt"></i>
+                        <span>Appuyez sur Espace pour effacer une case</span>
+                    </div>
+                    <div class="helper-tip">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Changez de thème pour découvrir de nouveaux mots !</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panneau d'actions -->
+        <div class="action-panel">
+            <button id="checkBtn" class="btn-primary">
+                <i class="fas fa-check-double"></i> Vérifier
+            </button>
+            <button id="hintBtn" class="btn-secondary">
+                <i class="fas fa-lightbulb"></i> Indice
+            </button>
+            <button id="resetBtn" class="btn-danger">
+                <i class="fas fa-trash-alt"></i> Effacer
+            </button>
+            <button id="newGameBtn" class="btn-success">
+                <i class="fas fa-play"></i> Nouvelle partie
+            </button>
+        </div>
+
+        <!-- Message flottant -->
+        <div id="toastMessage" class="toast-message"></div>
+        
+        <!-- Pied de page technique -->
+        <div class="footnote">
+            <div class="tech-stack">
+                <span><i class="fab fa-html5"></i> HTML5</span>
+                <span><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span><i class="fab fa-js"></i> JavaScript</span>
+                <span><i class="fas fa-code"></i> XML</span>
+                <span><i class="fas fa-diagram-project"></i> XSD</span>
+                <span><i class="fas fa-exchange-alt"></i> XSLT</span>
+                <span><i class="fas fa-sitemap"></i> XPath</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="js/crossword-loader.js"></script>
+    <script src="js/game-controller.js"></script>
+    <script src="js/xsl-processor.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

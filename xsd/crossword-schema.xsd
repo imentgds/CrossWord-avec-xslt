@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+    
+    <xs:element name="crossword">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="metadata" type="MetadataType"/>
+                <xs:element name="grid" type="GridType"/>
+                <xs:element name="words" type="WordsType"/>
+                <xs:element name="clues" type="CluesType"/>
+                <xs:element name="solutionGrid" type="SolutionGridType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:complexType name="MetadataType">
+        <xs:sequence>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="author" type="xs:string"/>
+            <xs:element name="difficulty" type="xs:string"/>
+            <xs:element name="theme" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="GridType">
+        <xs:sequence>
+            <xs:element name="cell" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:attribute name="row" type="xs:integer" use="required"/>
+                    <xs:attribute name="col" type="xs:integer" use="required"/>
+                    <xs:attribute name="solution" type="xs:string" use="required"/>
+                    <xs:attribute name="black" type="xs:boolean" use="required"/>
+                    <xs:attribute name="number" type="xs:integer" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="dimension" type="xs:integer"/>
+        <xs:attribute name="rows" type="xs:integer" use="required"/>
+        <xs:attribute name="cols" type="xs:integer" use="required"/>
+    </xs:complexType>
+    
+    <xs:complexType name="WordsType">
+        <xs:sequence>
+            <xs:element name="word" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:simpleContent>
+                        <xs:extension base="xs:string">
+                            <xs:attribute name="id" type="xs:string" use="required"/>
+                            <xs:attribute name="orientation" use="required">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="horizontal"/>
+                                        <xs:enumeration value="vertical"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:attribute>
+                            <xs:attribute name="startRow" type="xs:integer" use="required"/>
+                            <xs:attribute name="startCol" type="xs:integer" use="required"/>
+                            <xs:attribute name="length" type="xs:integer" use="required"/>
+                            <xs:attribute name="number" type="xs:integer"/>
+                        </xs:extension>
+                    </xs:simpleContent>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="CluesType">
+        <xs:sequence>
+            <xs:element name="clue" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="short" type="xs:string" minOccurs="0"/>
+                        <xs:element name="description" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="forWord" type="xs:string" use="required"/>
+                    <xs:attribute name="direction" type="xs:string"/>
+                    <xs:attribute name="number" type="xs:integer"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="SolutionGridType">
+        <xs:sequence>
+            <xs:element name="row" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:simpleContent>
+                        <xs:extension base="xs:string">
+                            <xs:attribute name="idx" type="xs:integer" use="required"/>
+                        </xs:extension>
+                    </xs:simpleContent>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+</xs:schema>
