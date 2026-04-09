@@ -27,16 +27,21 @@ class EffectsManager {
     }
 
     showToast(message, type = 'success') {
-        const toast = document.getElementById('toastMessage');
-        if (!toast) return;
-        
-        toast.textContent = message;
-        toast.className = `toast-message ${type} show`;
-        
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 3000);
+    const toast = document.getElementById('toastMessage');
+    if (!toast) return;
+    
+    toast.textContent = message;
+    toast.className = `toast-message ${type} show`;
+    
+    // Ajout du type info
+    if (type === 'info') {
+        toast.style.background = '#3b82f6';
     }
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
 
     startConfetti() {
         if (!this.confettiCanvas) return;
